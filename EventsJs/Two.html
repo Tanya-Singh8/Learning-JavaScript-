@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello My friend</h1>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    // setTimeout(function(){
+    //     console.log("Tanya");
+    // },2000)
+
+    const sayTanya=function(){
+         console.log("Tanya");
+    }
+    const changeText=function(){
+        document.querySelector('h1').innerHTML="It's me"
+    }
+    // setTimeout(sayTanya,2000)
+    const changeMe=setTimeout(changeText,2000)
+
+    document.querySelector('#stop').addEventListener('click',function(){
+        clearTimeout(changeMe)
+        console.log("Stopped")
+    })
+
+</script>
+</html>

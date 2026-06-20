@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="background-color: black; color: aqua">
+    <!-- create new element in dom -->
+    <div id="container">
+      <h2>This is a container</h2>
+    </div>
+    <script>
+      let newElement = document.createElement("p");
+      newElement.textContent = "This is a newly created paragraph.";
+      let container = document.getElementById("container");
+      container.appendChild(newElement);
+    </script>
+    <!-- output the dom structure -->
+    <script>
+      console.log(document.documentElement.outerHTML);
+    </script>
+    <!--console output of specific element-->
+    <script>
+      let heading = document.querySelector("h2");
+      console.log(heading.outerHTML);
+    </script>
+    <!-- finally remove the element -->
+    <script>
+      container.removeChild(newElement);
+    </script>
+
+    <ul class="language">
+      <li>js</li>
+    </ul>
+  </body>
+  <script>
+    function addLanguage(langName) {
+      //function to add new language
+      document.createElement("li");
+      li.innerHTML = "${langName}";
+      document.querySelector(".language").appendChild(li); //appendChild adds the element at the end
+    }
+    addLanguage("python");
+    addLanguage("c++");
+    function addOptiLanguage(langName) {
+      //function to add new language at the beginning
+      let li = document.createElement("li");
+      li.innerHTML = `${langName}`;
+      document.querySelector(".language").prepend(li);
+      //prepend adds the element at the beginning
+
+      //or
+      const li1 = document.createElement("li");
+      const addText = document.createTextNode(langName);
+      li1.appendChild(addText); //appendChild adds the text node to li
+      document.querySelector(".language").prepend(li1); //prepend adds the element at the beginning
+      // output the dom structure after adding new elements
+      console.log(document.documentElement.outerHTML);
+      //finally remove the element
+      document.querySelector(".language").removeChild(li1);
+      //removeChild removes the specified child element
+    }
+
+    //edit the element
+    function editLanguage(oldLang, newLang) {
+      let languages = document.querySelectorAll(".language li");
+      languages.forEach((lang) => {
+        if (lang.textContent === oldLang) {
+          lang.textContent = newLang; //edit the text content of the element
+        }
+      });
+      // output the dom structure after editing the element
+      console.log(document.documentElement.outerHTML);
+    }
+    editLanguage("js", "javascript");
+    addOptiLanguage("java");
+
+    //output the final dom structure
+    console.log(document.documentElement.outerHTML);
+    //console output of specific element
+    let heading1 = document.querySelector("h2");
+
+    const secondlanguage = document.querySelectorAll(".language li")[1];
+    secondlanguage.innerHTML = "C#"; //edit the second language
+    console.log(heading1.outerHTML); //output the h2 element
+    secondlanguage.replaceWith(
+      document.createElement("li").appendChild(document.createTextNode("Ruby")),
+    ); //replace C# with Ruby
+    console.log(document.documentElement.outerHTML); //output the final dom structure
+
+    //remove the first language
+    const firstLanguage = document.querySelector(".language li");
+    document.querySelector(".language").removeChild(firstLanguage);
+    console.log(document.documentElement.outerHTML); //output the final dom structure
+  </script>
+</html>

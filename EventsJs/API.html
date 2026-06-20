@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const RequestURL = 'https://api.github.com/users/Tripti-Singh-11'
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET',RequestURL);
+        xhr.onreadystatechange = function(){
+            console.log(xhr.readyState);
+            if(xhr.readyState === 4){
+                console.log("Request is complete")
+                if(xhr.status === 200){
+                    console.log("Request Successful")
+                    const data = JSON.parse(xhr.responseText)
+                    console.log(typeof data);
+                    console.log(data);
+                } else {
+                    console.log("Request Failed");
+                }
+            }
+        }
+        
+        xhr.send()
+    </script>
+</body>
+</html>
